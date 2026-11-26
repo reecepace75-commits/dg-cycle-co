@@ -851,6 +851,10 @@ export default function App() {
                 Instagram
               </a>
               <span>&copy; {new Date().getFullYear()} DG Cycle Co</span>
+              <span aria-hidden="true" className="text-white/25">
+                |
+              </span>
+              <span>Website built by WebsiteOrderMate</span>
             </div>
           </div>
         </footer>
