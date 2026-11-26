@@ -33,8 +33,32 @@ export const SHOP_INFO = {
   socials: {
     facebook: 'https://www.facebook.com/dgcyclesorange/',
     instagram: 'https://www.instagram.com/dg_cycles/',
+    googleReviews: 'https://share.google/p18stfmu7E0tK8y9Z',
+  },
+  googleRating: {
+    score: '4.8',
+    outOf: '5.0',
+    countLabel: '55+ Google Reviews',
   },
 };
+
+export const REVIEW_HIGHLIGHTS = [
+  {
+    title: 'Advice from riders who know the local trails',
+    detail:
+      'Reviewers consistently highlight practical sizing, gear and bike-fit guidance from a team that rides Mount Canobolas and local Central West trails.',
+  },
+  {
+    title: 'Dependable workshop and suspension care',
+    detail:
+      'Customers note reliable mechanical repairs, drivetrain servicing and specialist suspension work for road, mountain and electric bikes.',
+  },
+  {
+    title: 'Worth the trip across Central West NSW',
+    detail:
+      'Friendly, unhurried service and fair pricing draw repeat riders from Orange, Bathurst and surrounding towns.',
+  },
+];
 
 export const BRAND_LOGOS = Array.from({ length: 17 }, (_, i) => {
   const num = String(i + 1).padStart(2, '0');

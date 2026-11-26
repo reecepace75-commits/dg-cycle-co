@@ -10,6 +10,7 @@ import {
   MapPin,
   Menu,
   Phone,
+  Star,
   Wrench,
   X,
 } from 'lucide-react';
@@ -17,6 +18,7 @@ import {
   BIKE_DISCIPLINES,
   BRAND_LOGOS,
   PILLARS,
+  REVIEW_HIGHLIGHTS,
   SERVICE_FOOTNOTES,
   SERVICE_TIERS,
   SHOP_INFO,
@@ -26,6 +28,7 @@ const NAV_LINKS = [
   { label: 'About', href: '#about' },
   { label: 'Workshop', href: '#workshop' },
   { label: 'Suspension', href: '#suspension' },
+  { label: 'Reviews', href: '#reviews' },
   { label: 'Visit & Book', href: '#visit' },
 ];
 
@@ -549,6 +552,73 @@ export default function App() {
                     </a>
                   </div>
                 </motion.div>
+              </div>
+            </div>
+          </section>
+
+          {/* Google Reviews */}
+          <section id="reviews" className="border-b border-[#E2DDD4] bg-white py-16 sm:py-20">
+            <div className="mx-auto max-w-6xl px-4 sm:px-6">
+              <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+                <div>
+                  <p className="font-mono-tech text-xs font-semibold tracking-widest text-[#C84316] uppercase">
+                    Local Rider Reputation
+                  </p>
+                  <h2 className="font-display mt-2 text-4xl leading-none font-bold tracking-tight uppercase sm:text-5xl">
+                    Rated {SHOP_INFO.googleRating.score} out of 5 on Google.
+                  </h2>
+                </div>
+
+                <div className="flex flex-wrap items-center gap-4">
+                  <div className="flex items-center gap-3 rounded-2xl border border-[#E2DDD4] bg-[#F7F5F0] px-4 py-3">
+                    <div className="flex items-center gap-1 text-[#C84316]" aria-label="4.8 out of 5 stars">
+                      {Array.from({ length: 5 }).map((_, i) => (
+                        <Star key={i} className="h-4 w-4 fill-current" />
+                      ))}
+                    </div>
+                    <div className="leading-tight">
+                      <p className="font-display text-xl font-bold text-[#121417]">
+                        {SHOP_INFO.googleRating.score} / {SHOP_INFO.googleRating.outOf}
+                      </p>
+                      <p className="font-mono-tech text-[11px] text-[#5A5F66]">
+                        {SHOP_INFO.googleRating.countLabel}
+                      </p>
+                    </div>
+                  </div>
+
+                  <a
+                    href={SHOP_INFO.socials.googleReviews}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-2 rounded-full border border-[#121417] px-5 py-3 text-sm font-semibold text-[#121417] transition-colors hover:bg-[#121417] hover:text-white"
+                  >
+                    Read Google Reviews
+                    <ExternalLink className="h-4 w-4" />
+                  </a>
+                </div>
+              </div>
+
+              <div className="mt-10 grid gap-6 md:grid-cols-3">
+                {REVIEW_HIGHLIGHTS.map((item, idx) => (
+                  <motion.div
+                    key={item.title}
+                    initial={{ opacity: 0, y: 16 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, amount: 0.2 }}
+                    transition={{ duration: 0.45, delay: idx * 0.08, ease: EASE_OUT }}
+                    className="rounded-2xl border border-[#E2DDD4] bg-[#F7F5F0] p-6"
+                  >
+                    <div className="mb-3 flex items-center gap-1 text-[#C84316]" aria-hidden="true">
+                      {Array.from({ length: 5 }).map((_, i) => (
+                        <Star key={i} className="h-3.5 w-3.5 fill-current" />
+                      ))}
+                    </div>
+                    <h3 className="font-display text-2xl font-bold uppercase text-[#121417]">
+                      {item.title}
+                    </h3>
+                    <p className="mt-2 text-sm leading-relaxed text-[#525862]">{item.detail}</p>
+                  </motion.div>
+                ))}
               </div>
             </div>
           </section>
